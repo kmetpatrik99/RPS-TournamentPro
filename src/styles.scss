@@ -1,0 +1,226 @@
+@use '@angular/material' as mat;
+
+// ---------------------------------------------------------------------------
+// Angular Material – temna tema (vijolična + cian)
+// ---------------------------------------------------------------------------
+html {
+  color-scheme: dark;
+
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$violet-palette,
+        tertiary: mat.$cyan-palette,
+        theme-type: dark,
+      ),
+      typography: (
+        plain-family: 'Inter Variable',
+        brand-family: 'Space Grotesk Variable',
+      ),
+      density: 0,
+    )
+  );
+
+  @include mat.theme-overrides(
+    (
+      surface: #0b0a12,
+      surface-container-lowest: #0e0c17,
+      surface-container-low: #13111d,
+      surface-container: #181524,
+      surface-container-high: #1e1b2c,
+      surface-container-highest: #252136,
+      outline-variant: rgba(255, 255, 255, 0.1),
+    )
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Barve in osnovne spremenljivke
+// ---------------------------------------------------------------------------
+:root {
+  --tp-bg: #0b0a12;
+  --tp-surface: #13111d;
+  --tp-surface-2: #1b1828;
+  --tp-line: rgba(255, 255, 255, 0.08);
+  --tp-text: #f4f2ff;
+  --tp-muted: #a39fba;
+  --tp-primary: #8b5cf6;
+  --tp-primary-light: #c4b5fd;
+  --tp-accent: #22d3ee;
+  --tp-success: #34d399;
+  --tp-warning: #fbbf24;
+  --tp-danger: #f87171;
+  --tp-radius: 16px;
+  --tp-heading: 'Space Grotesk Variable', 'Inter Variable', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  font-family: 'Inter Variable', system-ui, sans-serif;
+  color: var(--tp-text);
+  background:
+    radial-gradient(60rem 30rem at 85% -10%, rgba(139, 92, 246, 0.14), transparent 70%),
+    var(--tp-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0;
+  font-family: var(--tp-heading);
+  letter-spacing: -0.02em;
+}
+
+p {
+  margin: 0;
+  line-height: 1.65;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--tp-primary-light);
+  outline-offset: 2px;
+}
+
+// ---------------------------------------------------------------------------
+// Postavitev
+// ---------------------------------------------------------------------------
+.container {
+  width: min(100% - 2.5rem, 1180px);
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: 2.5rem;
+}
+
+.section-head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+
+  h2 {
+    font-size: 1.5rem;
+  }
+}
+
+.grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--min, 280px)), 1fr));
+}
+
+.panel {
+  padding: 1.5rem;
+  border: 1px solid var(--tp-line);
+  border-radius: var(--tp-radius);
+  background: var(--tp-surface);
+}
+
+.eyebrow {
+  color: var(--tp-primary-light);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.muted {
+  color: var(--tp-muted);
+}
+
+.link {
+  color: var(--tp-primary-light);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Obrazci
+// ---------------------------------------------------------------------------
+.form {
+  display: grid;
+  gap: 0.25rem;
+
+  mat-form-field {
+    width: 100%;
+  }
+}
+
+.form-row {
+  display: grid;
+  gap: 0 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+// Ikone v gumbih Material
+.mat-mdc-button-base fa-icon {
+  margin-right: 0.5rem;
+}
+
+.mat-mdc-icon-button fa-icon {
+  margin: 0;
+}
+
+// Obvestila
+.snack-success {
+  --mat-snack-bar-container-color: #1d3b31;
+  --mat-snack-bar-supporting-text-color: #d1fae5;
+  --mat-snack-bar-button-color: var(--tp-success);
+}
+
+.snack-error {
+  --mat-snack-bar-container-color: #45202a;
+  --mat-snack-bar-supporting-text-color: #fee2e2;
+  --mat-snack-bar-button-color: var(--tp-danger);
+}
+
+// Tabele
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--tp-line);
+  border-radius: var(--tp-radius);
+
+  table {
+    width: 100%;
+    --mat-table-background-color: var(--tp-surface);
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    width: min(100% - 1.5rem, 1180px);
+  }
+
+  .section {
+    padding-block: 1.75rem;
+  }
+}

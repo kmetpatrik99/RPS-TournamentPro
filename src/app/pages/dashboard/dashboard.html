@@ -1,0 +1,114 @@
+<app-page-header
+  [eyebrow]="roleLabel()"
+  [title]="'Živjo, ' + auth.currentUser()?.username + '!'"
+  subtitle="Pregled tvojih ekip, prijav in prihajajočih tekem."
+>
+  @if (auth.isAdmin()) {
+    <a mat-stroked-button routerLink="/admin"
+      ><fa-icon [icon]="icons.faShieldHalved" /> Administracija</a
+    >
+  }
+  @if (auth.canOrganize()) {
+    <a mat-flat-button routerLink="/tournaments/new"
+      ><fa-icon [icon]="icons.faPlus" /> Nov turnir</a
+    >
+  } @else {
+    <a mat-flat-button routerLink="/tournaments">Poišči turnir</a>
+  }
+</app-page-header>
+
+<section class="container">
+  <div class="stats">
+    <app-stat-card label="Moje ekipe" [value]="myTeams().length" [icon]="icons.faUsers" />
+    <app-stat-card
+      label="Aktivne prijave"
+      [value]="activeTournaments().length"
+      [icon]="icons.faClipboardList"
+    />
+    <app-stat-card label="Zmage" [value]="record().wins" [icon]="icons.faTrophy" />
+    <app-stat-card label="Odigrane tekme" [value]="record().played" [icon]="icons.faGamepad" />
+  </div>
+
+  <div class="columns">
+    <section class="panel">
+      <h2>Naslednje tekme</h2>
+      @for (item of upcomingMatches(); track item.match.id) {
+        <a class="match" [routerLink]="['/tournaments', item.match.tournamentId]">
+          <small class="muted">{{ item.tournament?.name }} · {{ item.match.round }}. krog</small>
+          <div class="versus">
+            <span
+              ><app-team-avatar [team]="teamService.byId(item.match.team1Id)" size="sm" />
+              {{ teamService.byId(item.match.team1Id)?.name }}</span
+            >
+            <b>vs</b>
+            <span
+              >{{ teamService.byId(item.match.team2Id)?.name }}
+              <app-team-avatar [team]="teamService.byId(item.match.team2Id)" size="sm"
+            /></span>
+          </div>
+        </a>
+      } @empty {
+        <p class="muted">Trenutno nimaš razporejenih tekem.</p>
+      }
+    </section>
+
+    <section class="panel">
+      <h2>Moji turnirji</h2>
+      @for (tournament of myTournaments().slice(0, 5); track tournament.id) {
+        <a class="row" [routerLink]="['/tournaments', tournament.id]">
+          <span>
+            <strong>{{ tournament.name }}</strong>
+            <small class="muted">{{ tournament.startDate | date: 'd. MMM y' }}</small>
+          </span>
+          <app-status-badge [status]="tournament.status" />
+        </a>
+      } @empty {
+        <p class="muted">Tvoje ekipe še niso prijavljene na noben turnir.</p>
+      }
+    </section>
+  </div>
+
+  @if (auth.canOrganize()) {
+    <section class="block">
+      <div class="section-head">
+        <h2>Turnirji, ki jih organiziram</h2>
+        <a class="link" routerLink="/tournaments/new">+ Nov turnir</a>
+      </div>
+      @if (organized().length) {
+        <div class="grid">
+          @for (tournament of organized(); track tournament.id) {
+            <app-tournament-card [tournament]="tournament" />
+          }
+        </div>
+      } @else {
+        <app-empty-state
+          [icon]="icons.faTrophy"
+          title="Še nimaš svojih turnirjev"
+          message="Ustvari prvi turnir in povabi ekipe."
+        />
+      }
+    </section>
+  }
+
+  <section class="block">
+    <div class="section-head">
+      <h2>Moje ekipe</h2>
+      <a class="link" routerLink="/teams">Vse ekipe →</a>
+    </div>
+    @if (myTeams().length) {
+      <div class="grid" style="--min: 260px">
+        @for (team of myTeams(); track team.id) {
+          <app-team-card [team]="team" />
+        }
+      </div>
+    } @else {
+      <app-empty-state
+        [icon]="icons.faUsers"
+        title="Nisi član nobene ekipe"
+        message="Ustvari svojo ekipo ali se pridruži obstoječi."
+      >
+        <a mat-stroked-button routerLink="/teams">Ekipe</a>
+      </app-empty-state>
+    }
+  </section>
+</section>

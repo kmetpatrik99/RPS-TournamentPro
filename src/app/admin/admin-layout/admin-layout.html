@@ -1,0 +1,26 @@
+<app-page-header
+  eyebrow="Administracija"
+  title="Nadzorna plošča"
+  subtitle="Upravljanje uporabnikov, vlog, iger in turnirjev na platformi."
+/>
+
+<section class="container">
+  <nav mat-tab-nav-bar [tabPanel]="panel" mat-stretch-tabs="false">
+    @for (link of links; track link.path) {
+      <a
+        mat-tab-link
+        [routerLink]="link.path"
+        routerLinkActive
+        #rla="routerLinkActive"
+        [routerLinkActiveOptions]="{ exact: link.exact }"
+        [active]="rla.isActive"
+      >
+        <fa-icon [icon]="link.icon" /> {{ link.label }}
+      </a>
+    }
+  </nav>
+
+  <mat-tab-nav-panel #panel class="panel-body">
+    <router-outlet />
+  </mat-tab-nav-panel>
+</section>

@@ -1,0 +1,36 @@
+:host {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid hsl(var(--hue) 70% 65% / 0.35);
+  border-radius: 12px;
+  color: hsl(var(--hue) 85% 80%);
+  background: linear-gradient(
+    135deg,
+    hsl(var(--hue) 60% 35% / 0.55),
+    hsl(var(--hue) 50% 15% / 0.6)
+  );
+  font-family: var(--tp-heading);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+:host(.sm) {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  font-size: 0.62rem;
+}
+
+:host(.md) {
+  width: 44px;
+  height: 44px;
+  font-size: 0.78rem;
+}
+
+:host(.lg) {
+  width: 84px;
+  height: 84px;
+  border-radius: 20px;
+  font-size: 1.4rem;
+}

@@ -1,0 +1,18 @@
+.wrap {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding-block: 6rem;
+  text-align: center;
+}
+
+.code {
+  font-family: var(--tp-heading);
+  font-size: clamp(5rem, 15vw, 8rem);
+  font-weight: 700;
+  line-height: 1;
+  background: linear-gradient(90deg, var(--tp-primary-light), var(--tp-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}

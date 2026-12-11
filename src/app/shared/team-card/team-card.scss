@@ -1,0 +1,48 @@
+.card {
+  display: grid;
+  gap: 1rem;
+  height: 100%;
+  padding: 1.25rem;
+  border: 1px solid var(--tp-line);
+  border-radius: var(--tp-radius);
+  background: var(--tp-surface);
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba(139, 92, 246, 0.45);
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+
+  h3 {
+    font-size: 1.05rem;
+  }
+
+  span {
+    font-size: 0.8rem;
+  }
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--tp-muted);
+  font-size: 0.82rem;
+
+  fa-icon {
+    margin-right: 0.3rem;
+    color: var(--tp-primary-light);
+  }
+}

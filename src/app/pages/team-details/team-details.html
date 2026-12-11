@@ -1,0 +1,102 @@
+@if (team(); as t) {
+  <section class="container">
+    <a class="back link" routerLink="/teams"><fa-icon [icon]="icons.faArrowLeft" /> Vse ekipe</a>
+
+    <header class="hero panel">
+      <app-team-avatar [team]="t" size="lg" />
+      <div class="hero-copy">
+        <span class="eyebrow">[{{ t.tag }}]</span>
+        <h1>{{ t.name }}</h1>
+        <p class="muted">Ustanovljena {{ t.createdAt | date: 'd. MMMM y' }}</p>
+      </div>
+      <div class="hero-actions">
+        @if (isLeader()) {
+          <button mat-stroked-button type="button" class="danger" (click)="deleteTeam()">
+            <fa-icon [icon]="icons.faTrash" /> Izbriši ekipo
+          </button>
+        } @else if (isMember()) {
+          <button mat-stroked-button type="button" (click)="leave()">
+            <fa-icon [icon]="icons.faRightFromBracket" /> Zapusti ekipo
+          </button>
+        } @else {
+          <button mat-flat-button type="button" (click)="join()">
+            <fa-icon [icon]="icons.faUserPlus" /> Pridruži se
+          </button>
+        }
+      </div>
+    </header>
+
+    <div class="stats">
+      <app-stat-card label="Člani" [value]="members().length" [icon]="icons.faUsers" />
+      <app-stat-card label="Turnirji" [value]="teamTournaments().length" [icon]="icons.faTrophy" />
+      <app-stat-card
+        label="Zmage / porazi"
+        [value]="(standing()?.wins ?? 0) + ' / ' + (standing()?.losses ?? 0)"
+        [icon]="icons.faCrown"
+      />
+      <app-stat-card
+        label="Uspešnost"
+        [value]="(standing()?.winRate ?? 0) + ' %'"
+        [icon]="icons.faChartLine"
+      />
+    </div>
+
+    <div class="layout">
+      <section class="panel">
+        <h2>Člani ekipe</h2>
+        <mat-list>
+          @for (member of members(); track member.id) {
+            <mat-list-item>
+              <span matListItemAvatar class="avatar">{{
+                member.username.slice(0, 2).toUpperCase()
+              }}</span>
+              <span matListItemTitle>{{ member.username }}</span>
+              <span matListItemLine>{{ member.id === t.leaderId ? 'Vodja ekipe' : 'Član' }}</span>
+              @if (isLeader() && member.id !== t.leaderId) {
+                <button
+                  mat-icon-button
+                  matListItemMeta
+                  type="button"
+                  [attr.aria-label]="'Odstrani ' + member.username"
+                  (click)="removeMember(member)"
+                >
+                  <fa-icon [icon]="icons.faXmark" />
+                </button>
+              } @else if (member.id === t.leaderId) {
+                <fa-icon matListItemMeta class="crown" [icon]="icons.faCrown" />
+              }
+            </mat-list-item>
+          }
+        </mat-list>
+      </section>
+
+      <section>
+        <h2 class="tournaments-title">Turnirji ekipe</h2>
+        @if (teamTournaments().length) {
+          <div class="grid">
+            @for (tournament of teamTournaments(); track tournament.id) {
+              <app-tournament-card [tournament]="tournament" />
+            }
+          </div>
+        } @else {
+          <app-empty-state
+            [icon]="icons.faTrophy"
+            title="Ekipa še ni nastopila"
+            message="Vodja ekipe jo lahko prijavi na odprt turnir."
+          >
+            <a mat-stroked-button routerLink="/tournaments">Odprti turnirji</a>
+          </app-empty-state>
+        }
+      </section>
+    </div>
+  </section>
+} @else {
+  <section class="container missing">
+    <app-empty-state
+      title="Ekipa ne obstaja"
+      message="Ekipa je bila izbrisana ali pa povezava ni pravilna."
+    >
+      <a mat-flat-button routerLink="/teams">Nazaj na ekipe</a>
+    </app-empty-state>
+  </section>
+}

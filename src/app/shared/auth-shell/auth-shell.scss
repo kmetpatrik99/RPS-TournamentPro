@@ -1,0 +1,79 @@
+.shell {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 980px;
+  margin-block: 3rem;
+  overflow: hidden;
+  border: 1px solid var(--tp-line);
+  border-radius: 24px;
+  background: var(--tp-surface);
+}
+
+.visual {
+  display: grid;
+  align-content: center;
+  gap: 1.5rem;
+  padding: 3rem;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(34, 211, 238, 0.25), transparent 50%),
+    linear-gradient(150deg, #5b21b6, #2e1065);
+
+  h2 {
+    font-size: 2.2rem;
+    line-height: 1.1;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 0.92rem;
+  }
+
+  li fa-icon {
+    margin-right: 0.5rem;
+    color: var(--tp-accent);
+  }
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.15);
+  font-size: 1.3rem;
+}
+
+.form-side {
+  display: grid;
+  align-content: center;
+  gap: 0.5rem;
+  padding: 3rem;
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  p {
+    margin-bottom: 1.25rem;
+  }
+}
+
+@media (max-width: 800px) {
+  .shell {
+    grid-template-columns: 1fr;
+    margin-block: 1.5rem;
+  }
+
+  .visual {
+    display: none;
+  }
+
+  .form-side {
+    padding: 2rem 1.5rem;
+  }
+}

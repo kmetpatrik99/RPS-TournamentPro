@@ -1,0 +1,14 @@
+<header class="page-header container">
+  <div class="copy">
+    @if (eyebrow()) {
+      <span class="eyebrow">{{ eyebrow() }}</span>
+    }
+    <h1>{{ title() }}</h1>
+    @if (subtitle()) {
+      <p class="muted">{{ subtitle() }}</p>
+    }
+  </div>
+  <div class="actions">
+    <ng-content />
+  </div>
+</header>

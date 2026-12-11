@@ -1,0 +1,132 @@
+:host {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.toolbar {
+  height: 68px;
+  padding: 0;
+  border-bottom: 1px solid var(--tp-line);
+  background: rgba(11, 10, 18, 0.82);
+  backdrop-filter: blur(14px);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-family: var(--tp-heading);
+  font-size: 1.15rem;
+  text-decoration: none;
+
+  b {
+    color: var(--tp-primary-light);
+  }
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--tp-primary), #5b21b6);
+  font-size: 0.95rem;
+}
+
+.nav {
+  display: flex;
+  gap: 0.25rem;
+
+  a {
+    padding: 0.5rem 0.8rem;
+    border-radius: 8px;
+    color: var(--tp-muted);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      color 0.15s ease,
+      background 0.15s ease;
+
+    &:hover,
+    &.active {
+      color: var(--tp-text);
+      background: rgba(255, 255, 255, 0.06);
+    }
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.user-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0.75rem 0.3rem 0.3rem;
+  border: 1px solid var(--tp-line);
+  border-radius: 999px;
+  color: var(--tp-text);
+  background: var(--tp-surface);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+
+  fa-icon {
+    color: var(--tp-muted);
+    font-size: 0.7rem;
+  }
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--tp-primary), var(--tp-accent));
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.menu-head {
+  display: grid;
+  padding: 0.6rem 1rem 0.75rem;
+
+  small {
+    color: var(--tp-muted);
+  }
+}
+
+.menu-btn {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .nav {
+    display: none;
+  }
+
+  .menu-btn {
+    display: inline-flex;
+  }
+}
+
+@media (max-width: 520px) {
+  .hide-sm,
+  .user-name {
+    display: none;
+  }
+}

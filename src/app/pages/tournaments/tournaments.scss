@@ -1,0 +1,38 @@
+.filters {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.prefix {
+  margin: 0 0.6rem 0 0.9rem;
+  color: var(--tp-muted);
+}
+
+.count {
+  margin: 1.25rem 0 1rem;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 1000px) {
+  .filters {
+    grid-template-columns: 1fr 1fr;
+
+    mat-form-field:first-child,
+    mat-button-toggle-group {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+@media (max-width: 560px) {
+  .filters {
+    grid-template-columns: 1fr;
+  }
+
+  mat-button-toggle-group {
+    overflow-x: auto;
+  }
+}

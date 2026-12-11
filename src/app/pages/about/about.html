@@ -1,0 +1,63 @@
+<app-page-header
+  eyebrow="O platformi"
+  title="Vse za gaming turnirje na enem mestu"
+  subtitle="TournamentPro odpravlja razpršenost prijav, razporedov in rezultatov med preglednicami, klepetalnicami in spletnimi stranmi."
+/>
+
+<section class="container">
+  <div class="mission panel">
+    <div>
+      <span class="eyebrow">Naše poslanstvo</span>
+      <h2>Organizacija turnirjev naj bo enostavna kot igranje.</h2>
+    </div>
+    <p class="muted">
+      Platforma je namenjena igralcem, ekipam, organizatorjem, gaming društvom in eSports
+      skupnostim. Organizatorjem prihrani čas pri vodenju prijav in rezultatov, igralcem pa omogoča
+      pregleden vpogled v vse turnirje, tekme in lestvice.
+    </p>
+  </div>
+</section>
+
+<section class="section container">
+  <div class="section-head"><h2>Funkcionalnosti</h2></div>
+  <div class="grid features">
+    @for (feature of features; track feature.title) {
+      <article class="panel">
+        <fa-icon [icon]="feature.icon" />
+        <h3>{{ feature.title }}</h3>
+        <p class="muted">{{ feature.text }}</p>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="section container">
+  <div class="section-head"><h2>Uporabniške vloge</h2></div>
+  <div class="grid roles" style="--min: 230px">
+    @for (role of roles; track role.name) {
+      <article class="panel">
+        <h3><fa-icon [icon]="role.icon" /> {{ role.name }}</h3>
+        <ul>
+          @for (right of role.rights; track right) {
+            <li>{{ right }}</li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+</section>
+
+<section class="section container" id="faq">
+  <div class="section-head"><h2>Pogosta vprašanja</h2></div>
+  <mat-accordion>
+    @for (item of faq; track item.q) {
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>{{ item.q }}</mat-panel-title>
+        </mat-expansion-panel-header>
+        <p class="muted">{{ item.a }}</p>
+      </mat-expansion-panel>
+    }
+  </mat-accordion>
+  <p class="more muted">Nisi našel odgovora? <a class="link" routerLink="/contact">Piši nam</a>.</p>
+</section>

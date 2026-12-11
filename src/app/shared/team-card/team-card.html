@@ -1,0 +1,14 @@
+<a class="card" [routerLink]="['/teams', team().id]">
+  <div class="head">
+    <app-team-avatar [team]="team()" />
+    <div>
+      <h3>{{ team().name }}</h3>
+      <span class="muted">[{{ team().tag }}]</span>
+    </div>
+  </div>
+  <ul class="meta">
+    <li><fa-icon [icon]="icons.faCrown" /> {{ leader()?.username ?? '—' }}</li>
+    <li><fa-icon [icon]="icons.faUsers" /> {{ team().memberIds.length }} članov</li>
+    <li><fa-icon [icon]="icons.faTrophy" /> {{ wins() }} zmag</li>
+  </ul>
+</a>

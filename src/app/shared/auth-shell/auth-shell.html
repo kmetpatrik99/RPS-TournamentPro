@@ -1,0 +1,19 @@
+<section class="container shell">
+  <div class="visual">
+    <span class="logo"><fa-icon [icon]="icons.faTrophy" /></span>
+    <h2>Tekmuj. Zmagaj.<br />Ponovi.</h2>
+    <ul>
+      @for (perk of perks; track perk) {
+        <li><fa-icon [icon]="icons.faCheck" /> {{ perk }}</li>
+      }
+    </ul>
+  </div>
+
+  <div class="form-side">
+    <h1>{{ title() }}</h1>
+    @if (subtitle()) {
+      <p class="muted">{{ subtitle() }}</p>
+    }
+    <ng-content />
+  </div>
+</section>

@@ -1,0 +1,37 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+
+  h2 {
+    font-size: 1.2rem;
+  }
+
+  mat-form-field {
+    width: min(100%, 300px);
+  }
+}
+
+.prefix {
+  margin: 0 0.6rem 0 0.9rem;
+  color: var(--tp-muted);
+}
+
+.block {
+  display: block;
+}
+
+.role-select {
+  width: 150px;
+}
+
+.actions {
+  text-align: right;
+
+  button:not(:disabled) {
+    color: var(--tp-danger);
+  }
+}

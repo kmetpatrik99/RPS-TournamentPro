@@ -1,0 +1,113 @@
+<section class="hero container">
+  <div class="hero-copy">
+    <span class="eyebrow"><fa-icon [icon]="icons.faBolt" /> eSports platforma</span>
+    <h1>Organiziraj turnirje.<br /><span>Vodi ekipo do zmage.</span></h1>
+    <p class="muted">
+      TournamentPro združuje prijave ekip, turnirski žreb, rezultate in lestvice na enem mestu – za
+      igralce, ekipe in organizatorje.
+    </p>
+    <div class="cta">
+      <a mat-flat-button routerLink="/tournaments">
+        Razišči turnirje <fa-icon [icon]="icons.faArrowRight" />
+      </a>
+      @if (auth.isLoggedIn()) {
+        <a mat-stroked-button routerLink="/dashboard">Moja plošča</a>
+      } @else {
+        <a mat-stroked-button routerLink="/register">Ustvari brezplačen račun</a>
+      }
+    </div>
+    <dl class="stats">
+      @for (stat of stats(); track stat.label) {
+        <div>
+          <dt>{{ stat.value }}</dt>
+          <dd>{{ stat.label }}</dd>
+        </div>
+      }
+    </dl>
+  </div>
+
+  @if (liveMatch(); as live) {
+    <a class="live-card" [routerLink]="['/tournaments', live.tournament.id]">
+      <div class="live-top">
+        <app-status-badge status="live" />
+        <span class="muted">{{ live.tournament.name }}</span>
+      </div>
+      <div class="versus">
+        <div class="side">
+          <app-team-avatar [team]="live.team1" size="lg" />
+          <strong>{{ live.team1?.name }}</strong>
+        </div>
+        <span class="vs">VS</span>
+        <div class="side">
+          <app-team-avatar [team]="live.team2" size="lg" />
+          <strong>{{ live.team2?.name }}</strong>
+        </div>
+      </div>
+      <span class="live-foot">Spremljaj žreb <fa-icon [icon]="icons.faArrowRight" /></span>
+    </a>
+  }
+</section>
+
+<section class="section container">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Prihajajoči turnirji</span>
+      <h2>Prijave so odprte</h2>
+    </div>
+    <a class="link" routerLink="/tournaments">Vsi turnirji →</a>
+  </div>
+  <div class="grid">
+    @for (tournament of featured(); track tournament.id) {
+      <app-tournament-card [tournament]="tournament" />
+    }
+  </div>
+</section>
+
+<section class="section container">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Igre</span>
+      <h2>Izberi svojo areno</h2>
+    </div>
+  </div>
+  <div class="grid games" style="--min: 170px">
+    @for (item of games(); track item.game.id) {
+      <a class="game-tile" routerLink="/tournaments" [queryParams]="{ game: item.game.id }">
+        <app-game-cover [game]="item.game" size="tile" [showName]="false" />
+        <strong>{{ item.game.name }}</strong>
+        <small class="muted">{{ item.count }} turnirjev · {{ item.game.genre }}</small>
+      </a>
+    }
+  </div>
+</section>
+
+<section class="section container">
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Kako deluje</span>
+      <h2>Od prijave do finala v štirih korakih</h2>
+    </div>
+  </div>
+  <ol class="steps">
+    @for (step of steps; track step.title; let i = $index) {
+      <li class="panel">
+        <span class="step-no">0{{ i + 1 }}</span>
+        <fa-icon [icon]="step.icon" />
+        <h3>{{ step.title }}</h3>
+        <p class="muted">{{ step.text }}</p>
+      </li>
+    }
+  </ol>
+</section>
+
+<section class="container">
+  <div class="cta-band">
+    <div>
+      <h2>Organiziraš svoj turnir?</h2>
+      <p>Ustvari turnir, določi pravila in pusti, da TournamentPro poskrbi za žreb in rezultate.</p>
+    </div>
+    <a mat-flat-button [routerLink]="auth.canOrganize() ? '/tournaments/new' : '/contact'">
+      {{ auth.canOrganize() ? 'Ustvari turnir' : 'Postani organizator' }}
+    </a>
+  </div>
+</section>

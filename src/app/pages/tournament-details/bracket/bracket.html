@@ -1,0 +1,55 @@
+<div class="bracket">
+  @for (round of rounds(); track round.name) {
+    <div class="round">
+      <h4>{{ round.name }}</h4>
+      <div class="matches">
+        @for (match of round.matches; track match.id) {
+          <div class="match" [class.done]="match.winnerId">
+            @for (side of [1, 2]; track side) {
+              @let teamId = side === 1 ? match.team1Id : match.team2Id;
+              @let score = side === 1 ? match.score1 : match.score2;
+              <div class="team" [class.winner]="teamId !== null && match.winnerId === teamId">
+                @if (teamId !== null) {
+                  <app-team-avatar [team]="teams.byId(teamId)" size="sm" />
+                  <span class="name">{{ teams.byId(teamId)?.name }}</span>
+                } @else {
+                  <span class="name tbd">{{
+                    isBye(match) ? 'Prosti krog' : 'Čaka na zmagovalca'
+                  }}</span>
+                }
+                <span class="score">
+                  @if (match.winnerId === teamId && teamId !== null && round.name === 'Finale') {
+                    <fa-icon [icon]="icons.faCrown" />
+                  }
+                  {{ score ?? '–' }}
+                </span>
+              </div>
+            }
+
+            @if (canReport(match)) {
+              <div class="report">
+                <input #s1 type="number" min="0" aria-label="Rezultat prve ekipe" placeholder="0" />
+                <span>:</span>
+                <input
+                  #s2
+                  type="number"
+                  min="0"
+                  aria-label="Rezultat druge ekipe"
+                  placeholder="0"
+                />
+                <button
+                  mat-icon-button
+                  type="button"
+                  aria-label="Shrani rezultat"
+                  (click)="submit(match, s1.value, s2.value)"
+                >
+                  <fa-icon [icon]="icons.faCheck" />
+                </button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  }
+</div>

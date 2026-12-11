@@ -1,0 +1,69 @@
+<app-page-header
+  eyebrow="Turnirji"
+  title="Poišči svoj naslednji turnir"
+  subtitle="Filtriraj turnirje po igri in stanju ter prijavi svojo ekipo na prosto mesto."
+>
+  @if (auth.canOrganize()) {
+    <a mat-flat-button routerLink="/tournaments/new"
+      ><fa-icon [icon]="icons.faPlus" /> Nov turnir</a
+    >
+  }
+</app-page-header>
+
+<section class="container">
+  <div class="filters panel">
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Iskanje</mat-label>
+      <fa-icon matPrefix class="prefix" [icon]="icons.faMagnifyingGlass" />
+      <input matInput [(ngModel)]="search" placeholder="Ime turnirja" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" subscriptSizing="dynamic" floatLabel="always">
+      <mat-label>Igra</mat-label>
+      <mat-select [(value)]="gameId" placeholder="Vse igre">
+        <mat-option [value]="null">Vse igre</mat-option>
+        @for (game of gameService.games(); track game.id) {
+          <mat-option [value]="game.id">{{ game.name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" subscriptSizing="dynamic">
+      <mat-label>Razvrsti po</mat-label>
+      <mat-select [(value)]="sort">
+        <mat-option value="date">Datumu začetka</mat-option>
+        <mat-option value="name">Imenu</mat-option>
+        <mat-option value="prize">Nagradnem skladu</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-button-toggle-group
+      [value]="status()"
+      (change)="status.set($event.value)"
+      aria-label="Stanje turnirja"
+    >
+      <mat-button-toggle value="all">Vsi</mat-button-toggle>
+      <mat-button-toggle value="open">Odprti</mat-button-toggle>
+      <mat-button-toggle value="live">V teku</mat-button-toggle>
+      <mat-button-toggle value="finished">Zaključeni</mat-button-toggle>
+    </mat-button-toggle-group>
+  </div>
+
+  <p class="count muted">Najdenih turnirjev: {{ filtered().length }}</p>
+
+  @if (filtered().length) {
+    <div class="grid">
+      @for (tournament of filtered(); track tournament.id) {
+        <app-tournament-card [tournament]="tournament" />
+      }
+    </div>
+  } @else {
+    <app-empty-state
+      [icon]="icons.faTrophy"
+      title="Ni zadetkov"
+      message="Za izbrane filtre ni turnirjev. Poskusi z drugo igro ali stanjem."
+    >
+      <button mat-stroked-button type="button" (click)="resetFilters()">Počisti filtre</button>
+    </app-empty-state>
+  }
+</section>

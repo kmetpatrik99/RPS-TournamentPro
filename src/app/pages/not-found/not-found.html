@@ -1,0 +1,12 @@
+<section class="container wrap">
+  <span class="code">{{ forbidden() ? '403' : '404' }}</span>
+  <h1>{{ forbidden() ? 'Ni dostopa' : 'Stran ne obstaja' }}</h1>
+  <p class="muted">
+    {{
+      forbidden()
+        ? 'Za ogled te strani nimaš ustrezne uporabniške vloge.'
+        : 'Stran, ki jo iščeš, je bila premaknjena ali pa ne obstaja.'
+    }}
+  </p>
+  <a mat-flat-button routerLink="/">Na domačo stran</a>
+</section>

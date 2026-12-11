@@ -1,0 +1,26 @@
+<a class="card" [routerLink]="['/tournaments', tournament().id]">
+  <app-game-cover [game]="game()" />
+
+  <div class="body">
+    <app-status-badge [status]="tournament().status" />
+    <h3>{{ tournament().name }}</h3>
+
+    <ul class="meta">
+      <li>
+        <fa-icon [icon]="icons.faCalendarDays" />
+        {{ tournament().startDate | date: 'd. MMM y, HH:mm' }}
+      </li>
+      <li><fa-icon [icon]="icons.faSackDollar" /> {{ tournament().prizePool }}</li>
+    </ul>
+
+    <div class="slots">
+      <span
+        ><fa-icon [icon]="icons.faUsers" /> {{ registered() }} /
+        {{ tournament().maxTeams }} ekip</span
+      >
+      <mat-progress-bar mode="determinate" [value]="fill()" />
+    </div>
+
+    <span class="more">Podrobnosti <fa-icon [icon]="icons.faArrowRight" /></span>
+  </div>
+</a>

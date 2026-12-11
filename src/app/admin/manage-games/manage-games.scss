@@ -1,0 +1,58 @@
+.layout {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+}
+
+h2 {
+  margin-bottom: 1rem;
+  font-size: 1.15rem;
+}
+
+.color {
+  display: grid;
+  gap: 0.3rem;
+  color: var(--tp-muted);
+  font-size: 0.8rem;
+
+  input {
+    width: 100%;
+    height: 48px;
+    padding: 4px;
+    border: 1px solid var(--tp-line);
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+  }
+}
+
+.games {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.game {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--tp-line);
+  border-radius: 14px;
+  background: var(--tp-surface);
+}
+
+.info {
+  display: grid;
+  flex: 1;
+}
+
+.delete {
+  color: var(--tp-danger);
+}
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}

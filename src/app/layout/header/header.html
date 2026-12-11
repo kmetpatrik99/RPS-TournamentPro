@@ -1,0 +1,74 @@
+<mat-toolbar class="toolbar">
+  <div class="container inner">
+    <a class="brand" routerLink="/" aria-label="TournamentPro – domača stran">
+      <span class="logo"><fa-icon [icon]="icons.faTrophy" /></span>
+      <span>Tournament<b>Pro</b></span>
+    </a>
+
+    <nav class="nav" aria-label="Glavna navigacija">
+      @for (link of links; track link.path) {
+        <a
+          [routerLink]="link.path"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: link.exact }"
+          >{{ link.label }}</a
+        >
+      }
+    </nav>
+
+    <div class="actions">
+      @if (auth.currentUser(); as user) {
+        <button class="user-btn" type="button" [matMenuTriggerFor]="userMenu">
+          <span class="avatar">{{ initials() }}</span>
+          <span class="user-name">{{ user.username }}</span>
+          <fa-icon [icon]="icons.faChevronDown" />
+        </button>
+      } @else {
+        <a mat-button routerLink="/login" class="hide-sm">Prijava</a>
+        <a mat-flat-button routerLink="/register">Registracija</a>
+      }
+
+      <button
+        mat-icon-button
+        class="menu-btn"
+        type="button"
+        aria-label="Odpri meni"
+        [matMenuTriggerFor]="mobileMenu"
+      >
+        <fa-icon [icon]="icons.faBars" />
+      </button>
+    </div>
+  </div>
+</mat-toolbar>
+
+<mat-menu #userMenu="matMenu" xPosition="before">
+  <div class="menu-head">
+    <strong>{{ auth.currentUser()?.username }}</strong>
+    <small>{{ roleLabel() }}</small>
+  </div>
+  <mat-divider />
+  <a mat-menu-item routerLink="/dashboard"><fa-icon [icon]="icons.faGaugeHigh" /> Moja plošča</a>
+  <a mat-menu-item routerLink="/profile"><fa-icon [icon]="icons.faUser" /> Profil</a>
+  @if (auth.canOrganize()) {
+    <a mat-menu-item routerLink="/tournaments/new"><fa-icon [icon]="icons.faPlus" /> Nov turnir</a>
+  }
+  @if (auth.isAdmin()) {
+    <a mat-menu-item routerLink="/admin"
+      ><fa-icon [icon]="icons.faShieldHalved" /> Administracija</a
+    >
+  }
+  <mat-divider />
+  <button mat-menu-item type="button" (click)="auth.logout()">
+    <fa-icon [icon]="icons.faRightFromBracket" /> Odjava
+  </button>
+</mat-menu>
+
+<mat-menu #mobileMenu="matMenu" xPosition="before">
+  @for (link of links; track link.path) {
+    <a mat-menu-item [routerLink]="link.path">{{ link.label }}</a>
+  }
+  @if (!auth.isLoggedIn()) {
+    <mat-divider />
+    <a mat-menu-item routerLink="/login">Prijava</a>
+  }
+</mat-menu>

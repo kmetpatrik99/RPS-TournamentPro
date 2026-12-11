@@ -1,0 +1,57 @@
+<div class="layout">
+  <form class="panel form" [formGroup]="form" #formDir="ngForm" (ngSubmit)="add(formDir)">
+    <h2>Dodaj igro</h2>
+    <mat-form-field appearance="outline">
+      <mat-label>Ime igre</mat-label>
+      <input matInput formControlName="name" />
+      <mat-error>Ime igre je obvezno.</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Žanr</mat-label>
+      <input matInput formControlName="genre" placeholder="npr. Taktični FPS" />
+      <mat-error>Žanr je obvezen.</mat-error>
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Kratek opis</mat-label>
+      <textarea matInput formControlName="description" rows="2"></textarea>
+    </mat-form-field>
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Ikona</mat-label>
+        <mat-select formControlName="icon">
+          @for (option of iconOptions; track option.key) {
+            <mat-option [value]="option.key"
+              ><fa-icon [icon]="option.icon" /> {{ option.key }}</mat-option
+            >
+          }
+        </mat-select>
+      </mat-form-field>
+      <label class="color">
+        <span>Barva</span>
+        <input type="color" formControlName="color" />
+      </label>
+    </div>
+    <button mat-flat-button type="submit"><fa-icon [icon]="icons.faPlus" /> Dodaj igro</button>
+  </form>
+
+  <div class="games">
+    @for (item of games(); track item.game.id) {
+      <article class="game">
+        <app-game-cover [game]="item.game" size="icon" />
+        <div class="info">
+          <strong>{{ item.game.name }}</strong>
+          <small class="muted">{{ item.game.genre }} · {{ item.count }} turnirjev</small>
+        </div>
+        <button
+          mat-icon-button
+          type="button"
+          class="delete"
+          matTooltip="Odstrani igro"
+          (click)="remove(item.game, item.count)"
+        >
+          <fa-icon [icon]="icons.faTrash" />
+        </button>
+      </article>
+    }
+  </div>
+</div>

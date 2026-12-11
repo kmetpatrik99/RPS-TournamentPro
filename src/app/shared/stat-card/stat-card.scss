@@ -1,0 +1,34 @@
+:host {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 1px solid var(--tp-line);
+  border-radius: var(--tp-radius);
+  background: var(--tp-surface);
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  color: var(--tp-primary-light);
+  background: rgba(139, 92, 246, 0.14);
+  font-size: 1.1rem;
+}
+
+.label,
+small {
+  display: block;
+  color: var(--tp-muted);
+  font-size: 0.8rem;
+}
+
+strong {
+  display: block;
+  font-family: var(--tp-heading);
+  font-size: 1.6rem;
+  line-height: 1.2;
+}

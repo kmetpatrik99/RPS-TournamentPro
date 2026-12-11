@@ -1,0 +1,69 @@
+.game-filter {
+  width: 220px;
+}
+
+.podium {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: end;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.place {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  text-align: center;
+  text-decoration: none;
+  --medal: #cd7f32;
+
+  &.place-1 {
+    order: 2;
+    padding-block: 2.25rem;
+    border-color: rgba(251, 191, 36, 0.4);
+    --medal: #fbbf24;
+  }
+
+  &.place-2 {
+    order: 1;
+    --medal: #cbd5e1;
+  }
+
+  &.place-3 {
+    order: 3;
+  }
+}
+
+.medal {
+  color: var(--medal);
+  font-size: 1.5rem;
+}
+
+.rank,
+.points {
+  font-family: var(--tp-heading);
+  font-weight: 700;
+}
+
+.points {
+  color: var(--tp-primary-light);
+}
+
+.team {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .podium {
+    grid-template-columns: 1fr;
+
+    .place {
+      order: 0;
+    }
+  }
+}

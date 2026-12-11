@@ -1,0 +1,50 @@
+<div class="stats">
+  <app-stat-card label="Uporabniki" [value]="users.users().length" [icon]="icons.faUsers" />
+  <app-stat-card label="Ekipe" [value]="teams.teams().length" [icon]="icons.faUserShield" />
+  <app-stat-card
+    label="Turnirji"
+    [value]="tournaments.tournaments().length"
+    [icon]="icons.faTrophy"
+  />
+  <app-stat-card label="Igre" [value]="games.games().length" [icon]="icons.faGamepad" />
+</div>
+
+<div class="columns">
+  <section class="panel">
+    <h3>Uporabniške vloge</h3>
+    @for (role of roles(); track role.label) {
+      <div class="bar">
+        <span
+          >{{ role.label }} <strong>{{ role.count }}</strong></span
+        >
+        <div class="track"><div class="fill" [style.width.%]="role.percent"></div></div>
+      </div>
+    }
+    <a class="link" routerLink="/admin/users">Upravljaj uporabnike →</a>
+  </section>
+
+  <section class="panel">
+    <h3>Zadnji turnirji</h3>
+    @for (tournament of latest(); track tournament.id) {
+      <a class="row" [routerLink]="['/tournaments', tournament.id]">
+        <span>
+          <strong>{{ tournament.name }}</strong>
+          <small class="muted">{{ tournament.startDate | date: 'd. MMM y' }}</small>
+        </span>
+        <app-status-badge [status]="tournament.status" />
+      </a>
+    }
+  </section>
+</div>
+
+<section class="panel reset">
+  <div>
+    <h3>Vzorčni podatki</h3>
+    <p class="muted">
+      Podatki se trenutno shranjujejo v brskalniku. Ponastavitev obnovi začetne vzorčne podatke.
+    </p>
+  </div>
+  <button mat-stroked-button type="button" (click)="resetData()">
+    <fa-icon [icon]="icons.faArrowsRotate" /> Ponastavi podatke
+  </button>
+</section>

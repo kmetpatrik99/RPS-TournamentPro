@@ -1,0 +1,81 @@
+:host {
+  position: relative;
+  display: flex;
+  align-items: end;
+  overflow: hidden;
+  padding: 1rem;
+  color: #fff;
+  background:
+    radial-gradient(
+      circle at 80% 20%,
+      color-mix(in srgb, var(--game-color) 55%, transparent),
+      transparent 60%
+    ),
+    linear-gradient(135deg, color-mix(in srgb, var(--game-color) 30%, #16132a), #110f1b);
+}
+
+:host::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 22px 22px;
+  pointer-events: none;
+}
+
+.symbol {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  translate: 0 -50%;
+  font-size: 4.5rem;
+  color: var(--game-color);
+  opacity: 0.85;
+  filter: drop-shadow(0 0 24px color-mix(in srgb, var(--game-color) 60%, transparent));
+}
+
+.name {
+  position: relative;
+  z-index: 1;
+  padding: 0.3rem 0.65rem;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.45);
+  font-size: 0.75rem;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+}
+
+:host([data-size='card']) {
+  height: var(--cover-height, 150px);
+}
+
+:host([data-size='tile']) {
+  height: var(--cover-height, 120px);
+  border-radius: var(--tp-radius);
+
+  .symbol {
+    font-size: 3.25rem;
+  }
+}
+
+:host([data-size='icon']) {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  border-radius: 12px;
+
+  &::after {
+    display: none;
+  }
+
+  .symbol {
+    position: static;
+    translate: none;
+    font-size: 1.15rem;
+  }
+}

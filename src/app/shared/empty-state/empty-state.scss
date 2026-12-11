@@ -1,0 +1,24 @@
+:host {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 2.5rem 1.5rem;
+  border: 1px dashed rgba(255, 255, 255, 0.14);
+  border-radius: var(--tp-radius);
+  text-align: center;
+}
+
+.icon {
+  margin-bottom: 0.25rem;
+  color: var(--tp-primary-light);
+  font-size: 1.75rem;
+}
+
+h3 {
+  font-size: 1.1rem;
+}
+
+p {
+  max-width: 420px;
+  margin-bottom: 0.5rem;
+}

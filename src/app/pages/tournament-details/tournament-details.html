@@ -1,0 +1,205 @@
+@if (tournament(); as t) {
+  <section class="container">
+    <a class="back link" routerLink="/tournaments"
+      ><fa-icon [icon]="icons.faArrowLeft" /> Vsi turnirji</a
+    >
+
+    <div class="banner">
+      <app-game-cover class="cover" [game]="game()" [showName]="false" />
+      <div class="banner-copy">
+        <app-status-badge [status]="t.status" />
+        <h1>{{ t.name }}</h1>
+        <p>{{ game()?.name }} · {{ formatLabels[t.format] }}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container layout">
+    <div class="main">
+      <mat-tab-group mat-stretch-tabs="false" animationDuration="200ms">
+        <mat-tab label="Pregled">
+          <div class="tab">
+            <h3>O turnirju</h3>
+            <p class="muted">{{ t.description }}</p>
+            <h3>Pravila</h3>
+            <ol class="rules">
+              @for (rule of t.rules; track $index) {
+                <li>{{ rule }}</li>
+              }
+            </ol>
+          </div>
+        </mat-tab>
+
+        <mat-tab [label]="'Ekipe (' + teams().length + ')'">
+          <div class="tab">
+            @if (teams().length) {
+              <ul class="team-list">
+                @for (team of teams(); track team.id) {
+                  <li>
+                    <a [routerLink]="['/teams', team.id]">
+                      <app-team-avatar [team]="team" />
+                      <span>
+                        <strong>{{ team.name }}</strong>
+                        <small class="muted">{{ team.memberIds.length }} članov</small>
+                      </span>
+                    </a>
+                  </li>
+                }
+              </ul>
+            } @else {
+              <app-empty-state
+                [icon]="icons.faUsers"
+                title="Ni prijavljenih ekip"
+                message="Bodi prvi in prijavi svojo ekipo."
+              />
+            }
+          </div>
+        </mat-tab>
+
+        <mat-tab label="Žreb">
+          <div class="tab">
+            @if (matches().length) {
+              @if (canManage() && t.status === 'live') {
+                <p class="hint">Kot organizator lahko rezultate vpisuješ neposredno v žreb.</p>
+              }
+              <app-bracket
+                [matches]="matches()"
+                [editable]="canManage() && t.status === 'live'"
+                (report)="reportResult($event)"
+              />
+            } @else {
+              <app-empty-state
+                [icon]="icons.faSitemap"
+                title="Žreb še ni objavljen"
+                message="Organizator bo ustvaril žreb po zaključku prijav."
+              />
+            }
+          </div>
+        </mat-tab>
+
+        @if (canManage()) {
+          <mat-tab label="Upravljanje">
+            <div class="tab manage">
+              <div>
+                <h3>Stanje turnirja</h3>
+                <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                  <mat-label>Stanje</mat-label>
+                  <mat-select [value]="t.status" (selectionChange)="changeStatus($event.value)">
+                    @for (status of statuses; track status[0]) {
+                      <mat-option [value]="status[0]">{{ status[1] }}</mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+              </div>
+              <div>
+                <h3>Turnirski žreb</h3>
+                <p class="muted">
+                  Žreb naključno razporedi {{ teams().length }} prijavljenih ekip v izločilni
+                  sistem.
+                  @if (matches().length) {
+                    Obstoječi žreb in rezultati bodo nadomeščeni.
+                  }
+                </p>
+                <button
+                  mat-flat-button
+                  type="button"
+                  [disabled]="teams().length < 2"
+                  (click)="generateBracket()"
+                >
+                  <fa-icon [icon]="icons.faShuffle" />
+                  {{ matches().length ? 'Ponovno izžrebaj' : 'Ustvari žreb' }}
+                </button>
+              </div>
+            </div>
+          </mat-tab>
+        }
+      </mat-tab-group>
+    </div>
+
+    <aside class="side">
+      <div class="panel info">
+        <dl>
+          <div>
+            <dt><fa-icon [icon]="icons.faCalendarDays" /> Začetek</dt>
+            <dd>{{ t.startDate | date: 'd. MMMM y, HH:mm' }}</dd>
+          </div>
+          <div>
+            <dt><fa-icon [icon]="icons.faSackDollar" /> Nagradni sklad</dt>
+            <dd>{{ t.prizePool }}</dd>
+          </div>
+          <div>
+            <dt><fa-icon [icon]="icons.faUserTie" /> Organizator</dt>
+            <dd>{{ organizer()?.username ?? '—' }}</dd>
+          </div>
+          <div>
+            <dt><fa-icon [icon]="icons.faGavel" /> Format</dt>
+            <dd>{{ formatLabels[t.format] }}</dd>
+          </div>
+        </dl>
+        <div class="slots">
+          <span
+            >Prijavljene ekipe <strong>{{ teams().length }} / {{ t.maxTeams }}</strong></span
+          >
+          <mat-progress-bar mode="determinate" [value]="(teams().length / t.maxTeams) * 100" />
+        </div>
+      </div>
+
+      <div class="panel signup">
+        <h3>Prijava ekipe</h3>
+
+        @for (team of myRegistered(); track team.id) {
+          <div class="registered">
+            <fa-icon [icon]="icons.faCircleCheck" />
+            <span
+              ><strong>{{ team.name }}</strong> je prijavljena</span
+            >
+            @if (t.status === 'open') {
+              <button mat-button type="button" (click)="unregisterTeam(team.id)">Odjavi</button>
+            }
+          </div>
+        }
+
+        @if (!auth.isLoggedIn()) {
+          <p class="muted">Za prijavo ekipe se moraš prijaviti v svoj račun.</p>
+          <a
+            mat-flat-button
+            routerLink="/login"
+            [queryParams]="{ redirect: '/tournaments/' + t.id }"
+            >Prijava</a
+          >
+        } @else if (t.status !== 'open') {
+          <p class="muted">Prijave na ta turnir so zaprte.</p>
+        } @else if (isFull()) {
+          <p class="muted">Turnir je zapolnjen. Spremljaj nove turnirje na seznamu.</p>
+        } @else if (myAvailable().length) {
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>Izberi ekipo</mat-label>
+            <mat-select
+              [value]="selectedTeam() ?? myAvailable()[0].id"
+              (selectionChange)="selectedTeam.set($event.value)"
+            >
+              @for (team of myAvailable(); track team.id) {
+                <mat-option [value]="team.id">{{ team.name }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          <button mat-flat-button type="button" (click)="registerTeam()">Prijavi ekipo</button>
+        } @else if (!myRegistered().length) {
+          <p class="muted">
+            Ekipo na turnir prijavi vodja ekipe. Ustvari svojo ekipo in postani njen vodja.
+          </p>
+          <a mat-stroked-button routerLink="/teams">Ustvari ekipo</a>
+        }
+      </div>
+    </aside>
+  </section>
+} @else {
+  <section class="container missing">
+    <app-empty-state
+      title="Turnir ne obstaja"
+      message="Turnir je bil odstranjen ali pa povezava ni pravilna."
+    >
+      <a mat-flat-button routerLink="/tournaments">Nazaj na turnirje</a>
+    </app-empty-state>
+  </section>
+}

@@ -1,0 +1,108 @@
+<app-page-header
+  eyebrow="Organizator"
+  title="Ustvari nov turnir"
+  subtitle="Določi igro, termin, število ekip in pravila. Po objavi se ekipe lahko takoj prijavijo."
+/>
+
+<section class="container layout">
+  <form class="panel form" [formGroup]="form" (ngSubmit)="submit()">
+    <mat-form-field appearance="outline">
+      <mat-label>Ime turnirja</mat-label>
+      <input matInput formControlName="name" maxlength="60" />
+      @if (form.controls.name.hasError('required')) {
+        <mat-error>Ime turnirja je obvezno.</mat-error>
+      } @else if (form.controls.name.hasError('minlength')) {
+        <mat-error>Ime mora imeti vsaj 4 znake.</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Igra</mat-label>
+        <mat-select formControlName="gameId">
+          @for (game of games.games(); track game.id) {
+            <mat-option [value]="game.id">{{ game.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Format</mat-label>
+        <mat-select formControlName="format">
+          @for (format of formats; track format[0]) {
+            <mat-option [value]="format[0]">{{ format[1] }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Opis</mat-label>
+      <textarea matInput formControlName="description" rows="3"></textarea>
+      <mat-hint>Vsaj 20 znakov.</mat-hint>
+      @if (form.controls.description.invalid) {
+        <mat-error>Opis mora imeti vsaj 20 znakov.</mat-error>
+      }
+    </mat-form-field>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Datum začetka</mat-label>
+        <input
+          matInput
+          readonly
+          [matDatepicker]="picker"
+          [min]="minDate"
+          formControlName="date"
+          (click)="picker.open()"
+        />
+        <mat-datepicker-toggle matIconSuffix [for]="picker" />
+        <mat-datepicker #picker />
+        @if (form.controls.date.hasError('past')) {
+          <mat-error>Datum ne sme biti v preteklosti.</mat-error>
+        } @else if (form.controls.date.invalid) {
+          <mat-error>Izberi datum začetka.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Ura začetka</mat-label>
+        <input matInput type="time" formControlName="time" />
+      </mat-form-field>
+    </div>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline">
+        <mat-label>Največ ekip</mat-label>
+        <mat-select formControlName="maxTeams">
+          @for (size of teamSizes; track size) {
+            <mat-option [value]="size">{{ size }} ekip</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Nagradni sklad</mat-label>
+        <input matInput formControlName="prizePool" />
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Pravila</mat-label>
+      <textarea matInput formControlName="rules" rows="4"></textarea>
+      <mat-hint>Vsako pravilo zapiši v svojo vrstico.</mat-hint>
+    </mat-form-field>
+
+    <div class="form-actions">
+      <button mat-flat-button type="submit">
+        <fa-icon [icon]="icons.faFloppyDisk" /> Objavi turnir
+      </button>
+      <a mat-button routerLink="/tournaments">Prekliči</a>
+    </div>
+  </form>
+
+  <aside class="preview">
+    <span class="eyebrow">Predogled</span>
+    <app-tournament-card [tournament]="preview()" />
+  </aside>
+</section>

@@ -1,0 +1,102 @@
+.bracket {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+}
+
+.round {
+  display: flex;
+  flex-direction: column;
+  min-width: 240px;
+
+  h4 {
+    margin-bottom: 0.9rem;
+    color: var(--tp-muted);
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+}
+
+.matches {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 1rem;
+}
+
+.match {
+  overflow: hidden;
+  border: 1px solid var(--tp-line);
+  border-radius: 12px;
+  background: var(--tp-surface-2);
+}
+
+.team {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.85rem;
+
+  & + .team {
+    border-top: 1px solid var(--tp-line);
+  }
+
+  .done &:not(.winner) {
+    opacity: 0.5;
+  }
+
+  &.winner .score {
+    color: var(--tp-success);
+  }
+}
+
+.name {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tbd {
+  color: var(--tp-muted);
+  font-style: italic;
+}
+
+.score {
+  font-family: var(--tp-heading);
+  font-weight: 700;
+
+  fa-icon {
+    margin-right: 0.3rem;
+    color: var(--tp-warning);
+  }
+}
+
+.report {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.5rem 0.4rem 0.75rem;
+  border-top: 1px dashed rgba(139, 92, 246, 0.4);
+  background: rgba(139, 92, 246, 0.08);
+
+  input {
+    width: 52px;
+    padding: 0.35rem;
+    border: 1px solid var(--tp-line);
+    border-radius: 6px;
+    color: var(--tp-text);
+    background: var(--tp-bg);
+    font: inherit;
+    text-align: center;
+  }
+
+  button {
+    margin-left: auto;
+    color: var(--tp-success);
+  }
+}

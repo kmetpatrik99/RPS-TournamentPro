@@ -1,0 +1,60 @@
+<app-auth-shell title="Prijava" subtitle="Prijavi se v svoj TournamentPro račun.">
+  <form class="form" [formGroup]="form" (ngSubmit)="submit()">
+    @if (error()) {
+      <p class="error" role="alert">{{ error() }}</p>
+    }
+
+    <mat-form-field appearance="outline">
+      <mat-label>E-poštni naslov</mat-label>
+      <input matInput type="email" formControlName="email" autocomplete="email" />
+      @if (form.controls.email.hasError('required')) {
+        <mat-error>Vnesi e-poštni naslov.</mat-error>
+      } @else if (form.controls.email.hasError('email')) {
+        <mat-error>E-poštni naslov ni veljaven.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Geslo</mat-label>
+      <input
+        matInput
+        [type]="showPassword() ? 'text' : 'password'"
+        formControlName="password"
+        autocomplete="current-password"
+      />
+      <button
+        mat-icon-button
+        matSuffix
+        type="button"
+        [attr.aria-label]="showPassword() ? 'Skrij geslo' : 'Pokaži geslo'"
+        (click)="showPassword.set(!showPassword())"
+      >
+        <fa-icon [icon]="showPassword() ? icons.faEyeSlash : icons.faEye" />
+      </button>
+      @if (form.controls.password.invalid) {
+        <mat-error>Geslo mora imeti vsaj 6 znakov.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-checkbox formControlName="remember">Zapomni si me</mat-checkbox>
+
+    <button mat-flat-button type="submit" class="submit">
+      <fa-icon [icon]="icons.faRightToBracket" /> Prijava
+    </button>
+
+    <p class="switch muted">
+      Še nimaš računa? <a class="link" routerLink="/register">Registriraj se</a>
+    </p>
+  </form>
+
+  <div class="demo">
+    <span class="muted">Demo računi (geslo: demo123)</span>
+    <div>
+      @for (account of demoAccounts; track account.email) {
+        <button mat-stroked-button type="button" (click)="fillDemo(account.email)">
+          {{ account.label }}
+        </button>
+      }
+    </div>
+  </div>
+</app-auth-shell>

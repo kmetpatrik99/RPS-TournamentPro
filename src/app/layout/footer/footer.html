@@ -1,0 +1,34 @@
+<footer class="footer">
+  <div class="container grid-footer">
+    <div class="brand-col">
+      <a class="brand" routerLink="/">
+        <span class="logo"><fa-icon [icon]="faTrophy" /></span>
+        <span>Tournament<b>Pro</b></span>
+      </a>
+      <p class="muted">
+        Platforma za organizacijo gaming turnirjev, ekip in rezultatov na enem mestu.
+      </p>
+      <div class="socials">
+        @for (social of socials; track social.label) {
+          <a href="#" [attr.aria-label]="social.label" (click)="$event.preventDefault()">
+            <fa-icon [icon]="social.icon" />
+          </a>
+        }
+      </div>
+    </div>
+
+    @for (column of columns; track column.title) {
+      <nav [attr.aria-label]="column.title">
+        <h4>{{ column.title }}</h4>
+        @for (link of column.links; track link.label) {
+          <a [routerLink]="link.path">{{ link.label }}</a>
+        }
+      </nav>
+    }
+  </div>
+
+  <div class="container bottom">
+    <span>© {{ year }} TournamentPro</span>
+    <span>Šolski projekt · Angular 20</span>
+  </div>
+</footer>

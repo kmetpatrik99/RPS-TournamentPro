@@ -1,0 +1,70 @@
+<app-page-header
+  eyebrow="Profil"
+  title="Moj profil"
+  subtitle="Uredi svoje podatke in preglej statistiko."
+/>
+
+@if (user(); as u) {
+  <section class="container layout">
+    <aside class="panel card">
+      <span class="avatar">{{ u.username.slice(0, 2).toUpperCase() }}</span>
+      <h2>{{ u.username }}</h2>
+      <span class="role">{{ roleLabel() }}</span>
+      <ul class="details">
+        <li><fa-icon [icon]="icons.faEnvelope" /> {{ u.email }}</li>
+        <li>
+          <fa-icon [icon]="icons.faCalendarDays" /> Član od {{ u.createdAt | date: 'd. MMMM y' }}
+        </li>
+      </ul>
+      @if (u.bio) {
+        <p class="muted bio">{{ u.bio }}</p>
+      }
+      <div class="teams">
+        @for (team of myTeams(); track team.id) {
+          <a [routerLink]="['/teams', team.id]"><app-team-avatar [team]="team" size="sm" /></a>
+        }
+      </div>
+    </aside>
+
+    <div class="main">
+      <div class="stats">
+        <app-stat-card label="Ekipe" [value]="myTeams().length" [icon]="icons.faUsers" />
+        <app-stat-card label="Turnirji" [value]="tournamentCount()" [icon]="icons.faGamepad" />
+        <app-stat-card label="Zmage ekip" [value]="wins()" [icon]="icons.faTrophy" />
+      </div>
+
+      <form class="panel form" [formGroup]="form" (ngSubmit)="save()">
+        <h3>Uredi podatke</h3>
+        <div class="form-row">
+          <mat-form-field appearance="outline">
+            <mat-label>Uporabniško ime</mat-label>
+            <input matInput formControlName="username" maxlength="20" />
+            @if (form.controls.username.hasError('taken')) {
+              <mat-error>Uporabniško ime je že zasedeno.</mat-error>
+            } @else if (form.controls.username.invalid) {
+              <mat-error>Uporabniško ime ima 3–20 znakov.</mat-error>
+            }
+          </mat-form-field>
+          <mat-form-field appearance="outline">
+            <mat-label>Država</mat-label>
+            <mat-select formControlName="country">
+              @for (country of countries; track country) {
+                <mat-option [value]="country">{{ country }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+        </div>
+        <mat-form-field appearance="outline">
+          <mat-label>O meni</mat-label>
+          <textarea matInput formControlName="bio" rows="3" maxlength="200"></textarea>
+          <mat-hint align="end">{{ form.controls.bio.value.length }} / 200</mat-hint>
+        </mat-form-field>
+        <div class="form-actions">
+          <button mat-flat-button type="submit" [disabled]="form.pristine">
+            <fa-icon [icon]="icons.faFloppyDisk" /> Shrani spremembe
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+}

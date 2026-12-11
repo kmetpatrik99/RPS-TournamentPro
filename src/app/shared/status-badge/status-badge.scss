@@ -1,0 +1,43 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+
+  &::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}
+
+:host(.open) {
+  color: var(--tp-success);
+  background: rgba(52, 211, 153, 0.12);
+}
+
+:host(.live) {
+  color: var(--tp-warning);
+  background: rgba(251, 191, 36, 0.12);
+
+  &::before {
+    animation: pulse 1.4s ease-in-out infinite;
+  }
+}
+
+:host(.finished) {
+  color: var(--tp-muted);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
